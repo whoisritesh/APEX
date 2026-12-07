@@ -37,7 +37,6 @@
       --accent-soft: rgba(200, 255, 0, 0.11);
     }
 
-    /* ELECTRIC TEAL BLUE (#00E5FF + #00B4D8 on #030B10) — COMPLEMENTARY TO ACID LIME */
     body[data-theme="teal"] {
       --bg: #030B10;
       --glass: rgba(8, 28, 38, 0.58);
@@ -61,7 +60,6 @@
       transition: background-color 0.5s var(--ease-fluid);
     }
 
-    /* FLUID LIQUID GLASS AMBIENT FIELD */
     .liquid-backdrop {
       position: fixed; inset: 0; overflow: hidden;
       pointer-events: none; z-index: 0;
@@ -91,7 +89,6 @@
       100% { transform: translate3d(-130px, -80px, 0) scale(0.9); }
     }
 
-    /* TWO-THEME SWITCHER (ACID LIME + ELECTRIC TEAL) */
     .theme-palette {
       display: inline-flex; align-items: center; gap: 7px;
       background: rgba(20, 20, 23, 0.58);
@@ -112,7 +109,6 @@
     .theme-swatch:hover { transform: scale(1.06); opacity: 1; }
     .theme-swatch.active { border-color: #ffffff; opacity: 1; transform: scale(1.05); }
 
-    /* WIZARD NAV */
     .wizard-nav {
       position: fixed; top: 0; left: 0; right: 0;
       height: 62px; padding: 0 36px;
@@ -146,7 +142,6 @@
       transition: width 0.6s var(--ease-fluid);
     }
 
-    /* FLUID SCREEN TRANSITIONS */
     .screen {
       display: none; min-height: 100vh; width: 100%;
       flex-direction: column; opacity: 0; filter: blur(10px);
@@ -168,7 +163,6 @@
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* STEP 0: MINIMAL CENTERED SPLASH */
     #screen-welcome {
       justify-content: center; align-items: center;
       text-align: center; padding: 32px 24px;
@@ -235,7 +229,6 @@
       box-shadow: 0 0 24px var(--accent-glow);
     }
 
-    /* STEP 1: LANGUAGES & GENRES */
     #screen-vibe { padding: 86px 56px 124px; }
     .hero-title {
       font-family: var(--font-display);
@@ -327,7 +320,6 @@
     }
     .floating-next:hover { transform: scale(1.04) translateY(-3px); filter: brightness(1.06); }
 
-    /* STEP 2: GUEST LIST & RETRO COMPOSERS */
     #screen-artists { padding: 82px 56px 124px; }
     .back-link {
       display: inline-flex; align-items: center; gap: 6px;
@@ -379,7 +371,6 @@
     }
     .artist-pill.retro-tag { border-style: dashed; }
 
-    /* STEP 3: LIVE AUTO-STREAMING CRATE */
     #screen-setlist { padding: 62px 0 116px; }
     .setlist-topbar {
       position: sticky; top: 62px; z-index: 30;
@@ -536,7 +527,6 @@
     }
     .approve-btn:hover { transform: translateY(-3px) scale(1.008); }
 
-    /* STEP 4: LIVE GLASSY DJ PLAYER */
     #screen-player {
       padding: 16px 36px 20px;
       justify-content: space-between;
@@ -610,7 +600,6 @@
     }
     .close-circle-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
 
-    /* GLASS STAGE CARD */
     .decks-stage {
       position: relative; flex: 1;
       display: flex; flex-direction: column; justify-content: center;
@@ -682,7 +671,6 @@
       color: var(--accent); opacity: 0.9; margin-top: 6px;
     }
 
-    /* GLASS UP-NEXT CARD */
     .deck-cue-preview {
       width: 28%; min-width: 225px;
       padding: 14px 18px; border-radius: 20px;
@@ -704,7 +692,6 @@
     }
     .cue-artist { font-size: 13px; color: #9a9aa2; margin-top: 4px; }
 
-    /* WAVEFORM */
     .waveform-zone {
       position: relative; margin-top: 22px; width: 100%;
       max-width: 920px; height: 104px; cursor: pointer;
@@ -740,7 +727,6 @@
     .wbar.played { background: var(--accent-secondary); }
     .wbar.played.in-window { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
 
-    /* PAUSED OVERLAY */
     .paused-overlay {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
@@ -767,7 +753,6 @@
       color: #a6a6ae; text-transform: uppercase;
     }
 
-    /* BOTTOM DJ CONTROLS */
     .player-bottom { z-index: 15; }
     .dj-fx-strip {
       display: flex; align-items: center; justify-content: space-between;
@@ -871,7 +856,6 @@
       100% { left: -36%; opacity: 0; }
     }
 
-    /* FULLSCREEN STROBE & AUDIO-REACTIVE CANVAS VISUALIZER (V KEY) */
     .vj-overlay {
       position: fixed; inset: 0; background: #030303;
       z-index: 120; display: none;
@@ -885,7 +869,6 @@
     }
     .vj-hud-actions { pointer-events: auto; display: flex; gap: 10px; }
 
-    /* GLASS MODALS */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(20px) saturate(160%);
@@ -941,16 +924,14 @@
 </head>
 <body data-theme="lime">
 
-  <!-- FLUID AMBIENT FIELD -->
   <div class="liquid-backdrop" id="liquid-backdrop" style="display:none;">
     <div class="liquid-blob blob-1"></div>
     <div class="liquid-blob blob-2"></div>
   </div>
 
-  <!-- SINGLE ZERO-DEAD-AIR AUDIO DECK -->
-  <audio id="audio-deck-a" preload="auto"></audio>
+  <!-- CROSSORIGIN="ANONYMOUS" IS REQUIRED FOR WEB AUDIO + AUDIUS/ITUNES/SAAVN SOUND OUTPUT -->
+  <audio id="audio-deck-a" crossorigin="anonymous" preload="auto"></audio>
 
-  <!-- PERSISTENT GLASS STEP WIZARD BAR -->
   <nav class="wizard-nav" id="wizard-nav">
     <div class="brand-logo" onclick="goStep(0)">APEX</div>
     <div class="step-pills">
@@ -963,7 +944,6 @@
     <div class="step-progress-line" id="step-progress-line" style="width:25%;"></div>
   </nav>
 
-  <!-- STEP 0: MINIMAL CENTERED SPLASH -->
   <section id="screen-welcome" class="screen active visible">
     <div class="splash-top-bar" onclick="event.stopPropagation()">
       <div class="theme-palette" id="welcome-theme-palette" title="Acid Lime / Electric Teal"></div>
@@ -980,7 +960,6 @@
     </div>
   </section>
 
-  <!-- STEP 1: LANGUAGES & GENRES -->
   <section id="screen-vibe" class="screen">
     <h1 class="hero-title">LANGUAGES &amp; GENRES</h1>
     <p class="hero-sub">Step 1 of 4 · Select any languages, eras (including Golden Retro), and genres. Connected to full-length multi-source music catalogs.</p>
@@ -1007,7 +986,6 @@
     <button class="floating-next" id="btn-vibe-next">NEXT · SINGERS &amp; COMPOSERS <span>→</span></button>
   </section>
 
-  <!-- STEP 2: SINGERS & RETRO COMPOSERS -->
   <section id="screen-artists" class="screen">
     <button class="back-link" id="btn-artists-back">← STEP 1 · LANGUAGES &amp; GENRES</button>
     <div class="guest-header-row">
@@ -1031,7 +1009,6 @@
     <button class="floating-next" id="btn-artists-next">FETCH FULL SETLIST <span>→</span></button>
   </section>
 
-  <!-- STEP 3: LIVE AUTO-STREAMING CRATE -->
   <section id="screen-setlist" class="screen">
     <div class="setlist-topbar">
       <div style="display:flex;align-items:center;gap:14px;">
@@ -1068,7 +1045,6 @@
     </div>
   </section>
 
-  <!-- STEP 4: LIVE GLASSY DJ PLAYER -->
   <section id="screen-player" class="screen">
     <div class="ambient-pulse" id="ambient-pulse"></div>
     <div class="bass-ring" id="bass-ring"></div>
@@ -1106,7 +1082,7 @@
       <div class="decks-row">
         <div class="deck-main-info" id="deck-main-info">
           <div class="now-title-wrap">
-            <img id="now-cover" class="now-cover" alt="" />
+            <img id="now-cover" class="now-cover" alt="" onerror="this.classList.remove('show')" />
             <div style="min-width:0;flex:1;">
               <div class="now-playing-title" id="now-title">LOADING CRATE...</div>
               <div class="now-playing-artist" id="now-artist">APEX Universal Music Engine</div>
@@ -1180,7 +1156,6 @@
 
   <div class="skip-slash" id="skip-slash"></div>
 
-  <!-- FULLSCREEN STROBE & AUDIO-REACTIVE CANVAS VISUALIZER (V KEY) -->
   <div class="vj-overlay" id="vj-overlay">
     <canvas id="vj-canvas"></canvas>
     <div class="vj-hud">
@@ -1193,7 +1168,6 @@
     </div>
   </div>
 
-  <!-- LIVE SEARCH & PLAY NEXT MODAL -->
   <div class="modal-backdrop" id="cue-modal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1205,7 +1179,6 @@
     </div>
   </div>
 
-  <!-- CROWD QR CODE LIVE VOTING & SONG REQUEST ROOM MODAL -->
   <div class="modal-backdrop" id="qr-modal">
     <div class="modal-box" style="max-width:650px;">
       <div class="modal-head">
@@ -1239,7 +1212,6 @@
     </div>
   </div>
 
-  <!-- EXPORT & SHARE PARTY CRATE MODAL -->
   <div class="modal-backdrop" id="share-modal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1262,13 +1234,11 @@
   </div>
 
   <script>
-    // DUAL-TONE COMPLEMENTARY SWATCHES (ACID LIME + ELECTRIC TEAL)
     const THEMES = [
       { id: 'lime', label: 'ACID LIME', gradient: 'linear-gradient(135deg, #C8FF00 58%, #FFFFFF 58%)' },
       { id: 'teal', label: 'ELECTRIC TEAL', gradient: 'linear-gradient(135deg, #00E5FF 58%, #0077B6 58%)' }
     ];
 
-    // RETRO COMPOSERS & LEGENDS REGISTRY (INCLUDING MALAYALAM GREATS)
     const RETRO_LEGENDS = new Set([
       'R.D. Burman', 'Kishore Kumar', 'Lata Mangeshkar', 'Mohammed Rafi', 'S.D. Burman',
       'Asha Bhosle', 'Bappi Lahiri', 'Laxmikant-Pyarelal', 'Kalyanji-Anandji', 'Nadeem-Shravan',
@@ -1285,7 +1255,6 @@
       'Serge Gainsbourg', 'Charles Aznavour', 'Daft Punk', 'Selena', 'Luis Miguel', 'Fela Kuti'
     ]);
 
-    // 17 LANGUAGES INCLUDING MALAYALAM SINGERS & COMPOSERS
     const LANGUAGES = [
       {
         id: 'Hindi', label: 'HINDI', country: 'IN',
@@ -1429,7 +1398,7 @@
       'hits', 'evergreen', 'superhits', 'best of', 'classics', 'top songs', 'essential', 'club mix', 'golden hits', 'popular'
     ];
 
-    const MEMORY_KEY = 'apex_agent_hooks_v12';
+    const MEMORY_KEY = 'apex_agent_hooks_v13';
     const STEP_IDS = ['screen-welcome', 'screen-vibe', 'screen-artists', 'screen-setlist', 'screen-player'];
     const TRANS_MODES = ['ZOOOP SWEEP', 'VINYL BRAKE', 'ECHO RISER', 'BASS DROP'];
 
@@ -1468,13 +1437,14 @@
     };
 
     // =========================================================================
-    // ZERO-DEAD-AIR INSTANT HOOK-CUT + FULL-SONG AUDIO ENGINE + ZOOOP FX
+    // AUDIO ENGINE (WITH CORS-SAFE WEB AUDIO + DIRECT PLAYBACK RESILIENCE)
     // =========================================================================
     const audioEl = document.getElementById('audio-deck-a');
     let audioCtx = null, analyser = null, freqData = null, bassFilter = null, deckGain = null;
+    let webAudioBroken = false;
 
     function setupWebAudio() {
-      if (audioCtx) return;
+      if (audioCtx || webAudioBroken) return;
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass();
@@ -1497,8 +1467,22 @@
         bassFilter.connect(deckGain);
         deckGain.connect(analyser);
         analyser.connect(audioCtx.destination);
-      } catch (e) {}
+      } catch (e) {
+        webAudioBroken = true;
+      }
     }
+
+    // If a stream server rejects CORS headers when crossorigin="anonymous" is set,
+    // automatically strip crossorigin and retry so audio NEVER stays silent.
+    audioEl.addEventListener('error', () => {
+      if (audioEl.getAttribute('crossorigin')) {
+        const currentSrc = audioEl.src;
+        const wasPlaying = state.isPlaying;
+        audioEl.removeAttribute('crossorigin');
+        audioEl.src = currentSrc;
+        if (wasPlaying) audioEl.play().catch(() => {});
+      }
+    });
 
     function estimateBpm(title, idStr) {
       let hash = 0;
@@ -1518,82 +1502,84 @@
     }
 
     function triggerDjFx(type) {
-      setupWebAudio();
-      if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const master = audioCtx.createGain();
-      master.gain.value = 0.30;
-      master.connect(audioCtx.destination);
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const fxCtx = audioCtx || new AudioContextClass();
+        if (fxCtx.state === 'suspended') fxCtx.resume();
+        const now = fxCtx.currentTime;
+        const master = fxCtx.createGain();
+        master.gain.value = 0.30;
+        master.connect(fxCtx.destination);
 
-      if (type === 'zooop') {
-        const osc = audioCtx.createOscillator();
-        const subOsc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
+        if (type === 'zooop') {
+          const osc = fxCtx.createOscillator();
+          const subOsc = fxCtx.createOscillator();
+          const g = fxCtx.createGain();
 
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(140, now);
-        osc.frequency.exponentialRampToValueAtTime(1380, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(340, now + 0.32);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(1380, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.32);
 
-        subOsc.type = 'triangle';
-        subOsc.frequency.setValueAtTime(280, now);
-        subOsc.frequency.exponentialRampToValueAtTime(2100, now + 0.15);
-        subOsc.frequency.exponentialRampToValueAtTime(420, now + 0.32);
+          subOsc.type = 'triangle';
+          subOsc.frequency.setValueAtTime(280, now);
+          subOsc.frequency.exponentialRampToValueAtTime(2100, now + 0.15);
+          subOsc.frequency.exponentialRampToValueAtTime(420, now + 0.32);
 
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.65, now + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-
-        osc.connect(g);
-        subOsc.connect(g);
-        g.connect(master);
-
-        osc.start(now);
-        subOsc.start(now);
-        osc.stop(now + 0.35);
-        subOsc.stop(now + 0.35);
-      } else if (type === 'horn') {
-        [440, 554.37, 659.25].forEach(freq => {
-          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq * 0.94, now);
-          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + 0.52);
           g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.35, now + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          g.gain.linearRampToValueAtTime(0.65, now + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+          osc.connect(g);
+          subOsc.connect(g);
+          g.connect(master);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + 0.35);
+          subOsc.stop(now + 0.35);
+        } else if (type === 'horn') {
+          [440, 554.37, 659.25].forEach(freq => {
+            const osc = fxCtx.createOscillator(), g = fxCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq * 0.94, now);
+            osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + 0.52);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.35, now + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.connect(g); g.connect(master);
+            osc.start(now); osc.stop(now + 0.56);
+          });
+        } else if (type === 'drop') {
+          const osc = fxCtx.createOscillator(), g = fxCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.85);
+          g.gain.setValueAtTime(0.9, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
           osc.connect(g); g.connect(master);
-          osc.start(now); osc.stop(now + 0.56);
-        });
-      } else if (type === 'drop') {
-        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(160, now);
-        osc.frequency.exponentialRampToValueAtTime(34, now + 0.85);
-        g.gain.setValueAtTime(0.9, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-        osc.connect(g); g.connect(master);
-        osc.start(now); osc.stop(now + 0.92);
-      } else if (type === 'snare') {
-        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.exponentialRampToValueAtTime(68, now + 0.22);
-        g.gain.setValueAtTime(0.85, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.connect(g); g.connect(master);
-        osc.start(now); osc.stop(now + 0.26);
-      } else if (type === 'riser') {
-        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(280, now);
-        osc.frequency.exponentialRampToValueAtTime(2400, now + 0.42);
-        g.gain.setValueAtTime(0.4, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-        osc.connect(g); g.connect(master);
-        osc.start(now); osc.stop(now + 0.46);
-      }
+          osc.start(now); osc.stop(now + 0.92);
+        } else if (type === 'snare') {
+          const osc = fxCtx.createOscillator(), g = fxCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.22);
+          g.gain.setValueAtTime(0.85, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === 'riser') {
+          const osc = fxCtx.createOscillator(), g = fxCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(2400, now + 0.42);
+          g.gain.setValueAtTime(0.4, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + 0.46);
+        }
+      } catch (e) {}
     }
 
     function fmtTime(sec) {
@@ -1623,7 +1609,7 @@
     }
 
     // =========================================================================
-    // MULTI-SOURCE FULL-TRACK ENGINE (JIOSAAVN + AUDIUS + PIPED + ITUNES)
+    // MULTI-SOURCE FULL-TRACK ENGINE (AUDIUS + SAAVN + JAMENDO + ARCHIVE + ITUNES)
     // =========================================================================
     const SAAVN_MIRRORS = [
       'https://saavn.sumit.co/api/search/songs',
@@ -1700,7 +1686,7 @@
       return [];
     }
 
-    async function fetchAudiusFullTracks(term, limit = 12) {
+    async function fetchAudiusFullTracks(term, limit = 15) {
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 4200);
@@ -1772,7 +1758,7 @@
       return null;
     }
 
-    async function fetchItunesCatalog(term, limit = 12, country = 'US') {
+    async function fetchItunesCatalog(term, limit = 10, country = 'US') {
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 4500);
@@ -1812,11 +1798,14 @@
     async function queryMusicDatabases(term, limit = 20, country = 'US') {
       const [saavnTracks, audiusTracks, itunesTracks] = await Promise.all([
         fetchSaavnFullTracks(term, Math.max(12, limit)),
-        fetchAudiusFullTracks(term, 8),
-        fetchItunesCatalog(term, 10, country)
+        fetchAudiusFullTracks(term, 14),
+        fetchItunesCatalog(term, 8, country)
       ]);
 
-      const combined = [...saavnTracks, ...audiusTracks, ...itunesTracks];
+      // Strongly prioritize full-length tracks (Saavn + Audius) before any 30s clips
+      const fullOnly = [...saavnTracks, ...audiusTracks];
+      const combined = fullOnly.length >= 6 ? [...fullOnly, ...itunesTracks.slice(0, 2)] : [...fullOnly, ...itunesTracks];
+
       const deduped = [];
       const seen = new Set();
       for (const t of combined) {
@@ -1908,8 +1897,14 @@
       const batches = await Promise.all(queries.map(q => queryMusicDatabases(q.term, 14, q.country)));
       const balancedStream = roundRobinInterleave(batches);
 
+      // Sort full-length tracks ahead of 30s clips while preserving round-robin balance
+      const fullFirst = [
+        ...balancedStream.filter(t => t.isFullStream),
+        ...balancedStream.filter(t => !t.isFullStream)
+      ];
+
       let added = 0;
-      for (const track of balancedStream) {
+      for (const track of fullFirst) {
         const dedupKey = `${track.title.slice(0, 24)}_${track.artist.slice(0, 16)}`.toLowerCase();
         if (state.seenKeys.has(dedupKey)) continue;
         state.seenKeys.add(dedupKey);
@@ -2015,6 +2010,7 @@
       const tag = document.getElementById('stream-status-tag');
       if (t.audioUrl) {
         tag.textContent = t.source || (t.isFullStream ? 'FULL TRACK' : '30S CLIP');
+        audioEl.setAttribute('crossorigin', 'anonymous');
         audioEl.playbackRate = state.tempo;
         audioEl.src = t.audioUrl;
         audioEl.onloadedmetadata = () => {
@@ -2073,18 +2069,18 @@
           return;
         }
 
-        // Upgrade 30s preview clip into a full-length stream across Saavn -> Audius -> Piped
+        // Upgrade 30s preview clip into a full-length stream across Audius -> Saavn -> Piped
         document.getElementById('agent-text').textContent = `UPGRADING "${t.title}" TO FULL-LENGTH STREAM...`;
         const cleanQuery = `${t.title} ${t.artist.split(',')[0]}`;
 
         let upgraded = null;
-        const saavnHits = await fetchSaavnFullTracks(cleanQuery, 3);
-        if (saavnHits.length > 0 && saavnHits[0].audioUrl) {
-          upgraded = saavnHits[0];
+        const audiusHits = await fetchAudiusFullTracks(cleanQuery, 3);
+        if (audiusHits.length > 0 && audiusHits[0].audioUrl) {
+          upgraded = audiusHits[0];
         } else {
-          const audiusHits = await fetchAudiusFullTracks(cleanQuery, 3);
-          if (audiusHits.length > 0 && audiusHits[0].audioUrl) {
-            upgraded = audiusHits[0];
+          const saavnHits = await fetchSaavnFullTracks(cleanQuery, 3);
+          if (saavnHits.length > 0 && saavnHits[0].audioUrl) {
+            upgraded = saavnHits[0];
           } else {
             upgraded = await resolvePipedFullAudio(cleanQuery);
           }
@@ -2096,6 +2092,7 @@
           t.isFullStream = true;
           t.source = upgraded.source || 'FULL TRACK';
           document.getElementById('stream-status-tag').textContent = t.source;
+          audioEl.setAttribute('crossorigin', 'anonymous');
           audioEl.src = t.audioUrl;
           audioEl.onloadedmetadata = () => {
             if (audioEl.duration && isFinite(audioEl.duration)) t.duration = Math.round(audioEl.duration);
@@ -2127,7 +2124,6 @@
       const realDur = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : t.duration;
       const isShortClip = !t.isFullStream || realDur < 45;
 
-      // When PLAY FULL is enabled, never trigger hook loop or early outSec cut
       if (!state.playFull) {
         if (state.loopHook && !isShortClip && state.currentTime >= t.outSec) {
           audioEl.currentTime = t.inSec;
@@ -2358,7 +2354,7 @@
     // =========================================================================
     function buildCratePayload() {
       return {
-        v: 12,
+        v: 13,
         theme: state.theme,
         langs: Array.from(state.selectedLangs),
         genres: Array.from(state.selectedGenres),
@@ -2535,7 +2531,9 @@
         for (let b = 1; b <= 10; b++) {
           barsHtml += `<span class="ebar${b <= t.energy ? ' active' : ''}" style="height:${6 + b * 1.5}px"></span>`;
         }
-        const artHtml = t.artwork ? `<img src="${t.artwork}" class="track-art" alt="" />` : `<div class="track-art"></div>`;
+        const artHtml = t.artwork
+          ? `<img src="${t.artwork}" class="track-art" alt="" onerror="this.style.display='none'" />`
+          : `<div class="track-art"></div>`;
         const badgeClass = t.isFullStream ? 'stream-badge' : 'stream-badge clip-only';
 
         row.innerHTML = `
@@ -2707,7 +2705,6 @@
       requestAnimationFrame(visualizerLoop);
     }
 
-    // DRAGGABLE IN / OUT MARKERS
     const waveZone = document.getElementById('waveform-zone');
     function getSecFromClientX(clientX) {
       const rect = waveZone.getBoundingClientRect();
@@ -2749,7 +2746,6 @@
       renderPlayer();
     });
 
-    // SPLASH & EVENT BINDINGS
     document.getElementById('screen-welcome').onclick = () => goStep(1);
     document.getElementById('link-song-lists').onclick = e => {
       e.stopPropagation();
@@ -2869,7 +2865,6 @@
       };
     });
 
-    // VJ VISUALIZER
     document.getElementById('btn-vj-mode').onclick = () => toggleVjMode(true);
     document.getElementById('btn-vj-strobe').onclick = () => {
       state.vjStrobe = !state.vjStrobe;
@@ -2878,7 +2873,6 @@
       btn.textContent = state.vjStrobe ? '⚡ STROBE: ON' : '⚡ STROBE: OFF';
     };
 
-    // CROWD QR MODAL
     document.getElementById('btn-crowd-qr').onclick = () => {
       updateQrCodeImage();
       renderCrowdVotes();
@@ -2928,7 +2922,6 @@
       }, 320);
     };
 
-    // SHARE CRATE
     function openShareModal() {
       document.getElementById('share-url-preview').value = encodeCrateHash();
       document.getElementById('share-modal').classList.add('open');
@@ -2972,7 +2965,6 @@
       reader.readAsText(file);
     });
 
-    // LIVE DATABASE SEARCH MODAL
     let modalSearchTimer = null;
     async function renderCueModal(filter = '') {
       const list = document.getElementById('cue-modal-list');
@@ -3078,7 +3070,6 @@
       }
     });
 
-    // INITIALIZATION
     const loadedFromHash = tryLoadCrateFromHash();
     renderThemePalettes();
     renderStep1();
