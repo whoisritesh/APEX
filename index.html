@@ -1290,7 +1290,8 @@
         ]
       },
       {
-        id: 'Tamil', label: 'TAMIL', country: 'IN',
+        { id: 'Malayalam', label: 'MALAYALAM', country: 'IN', seedQueries: ['Malayalam superhits', 'K.J. Yesudas Malayalam evergreen', 'Sushin Shyam Malayalam hits', 'Malayalam party dance songs'], artists: ['K.J. Yesudas', 'K.S. Chithra', 'M.G. Sreekumar', 'Johnson Master', 'Raveendran', 'P. Jayachandran', 'Vineeth Sreenivasan', 'Sithara Krishnakumar', 'Vijay Yesudas', 'Sushin Shyam', 'Jakes Bejoy', 'Gopi Sundar', 'Hesham Abdul Wahab', 'Rex Vijayan', 'Job Kurian', 'Dabzee'] },
+      { id: 'Tamil', label: 'TAMIL', country: 'IN',
         seedQueries: ['Ilaiyaraaja evergreen hits', 'Tamil kuthu songs', 'A.R. Rahman 90s Tamil', 'Anirudh Tamil hits'],
         artists: [
           'Ilaiyaraaja', 'S.P. Balasubrahmanyam', 'M.S. Viswanathan', 'K.J. Yesudas', 'Deva',
@@ -1538,7 +1539,18 @@
           subOsc.start(now);
           osc.stop(now + 0.35);
           subOsc.stop(now + 0.35);
-        } else if (type === 'horn') {
+        } else if (type === 'zooop') {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(1380, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.32);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.65, now + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(g); g.connect(master);
+        osc.start(now); osc.stop(now + 0.35);
+      } else if (type === 'horn') {
           [440, 554.37, 659.25].forEach(freq => {
             const osc = fxCtx.createOscillator(), g = fxCtx.createGain();
             osc.type = 'sawtooth';
