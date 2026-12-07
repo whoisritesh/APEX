@@ -1807,21 +1807,183 @@
       }
     }
 
-    async function queryMusicDatabases(term, limit = 20, country = 'US') {
-      const [saavnTracks, audiusTracks, itunesTracks] = await Promise.all([
-        fetchSaavnFullTracks(term, Math.max(12, limit)),
-        fetchAudiusFullTracks(term, 14),
-        fetchItunesCatalog(term, 8, country)
+    // =========================================================================
+    // STRICT EXACT-MATCH FULL-TRACK ENGINE (JIOSAAVN PAGE=0 + AUDIUS V1)
+    // =========================================================================
+    const SAAVN_ENDPOINTS = [
+      'https://saavn.sumit.co/api/search/songs',
+      'https://jiosaavn-api-privatecvc2.vercel.app/search/songs',
+      'https://saavn.dev/api/search/songs'
+    ];
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\(.*?\)|\[.*?\]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isExactTrackMatch(targetTitle, targetArtist, candTitle, candArtist) {
+      const tTitle = normalizeText(targetTitle);
+      const cTitle = normalizeText(candTitle);
+      if (!tTitle || !cTitle) return false;
+      const titleMatches = cTitle === tTitle || cTitle.includes(tTitle) || tTitle.includes(cTitle);
+      if (!titleMatches) return false;
+
+      const tPrimary = normalizeText((targetArtist || '').split(/[,&]/)[0]);
+      const cAll = normalizeText(candArtist);
+      if (!tPrimary || tPrimary.length < 3) return true;
+      const artistWords = tPrimary.split(' ').filter(w => w.length > 2);
+      return artistWords.some(w => cAll.includes(w));
+    }
+
+    function decodeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
+    }
+
+    async function fetchSaavnFullSongs(term, limit = 16) {
+      for (const base of SAAVN_ENDPOINTS) {
+        for (const pageNum of [0, 1]) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 4500);
+            const res = await fetch(`${base}?query=${encodeURIComponent(term)}&page=${pageNum}&limit=${limit}`, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const json = await res.json();
+            const results = json?.data?.results || json?.results || [];
+            const tracks = [];
+            for (const item of results) {
+              const dl = item.downloadUrl || [];
+              if (!Array.isArray(dl) || !dl.length) continue;
+              const best = dl[dl.length - 1];
+              const streamUrl = best?.url || best?.link;
+              if (!streamUrl) continue;
+
+              const imgs = item.image || [];
+              const art = Array.isArray(imgs) && imgs.length
+                ? (imgs[imgs.length - 1]?.url || imgs[imgs.length - 1]?.link || '')
+                : '';
+              const title = decodeHtml(item.name || item.title || 'Unknown').toUpperCase();
+              const artistRaw = item.artists?.primary?.map(a => a.name).join(', ')
+                || item.primaryArtists
+                || 'Artist';
+              const artist = decodeHtml(artistRaw);
+              const dur = Math.max(45, Number(item.duration) || 210);
+              const hookIn = Math.min(28, Math.floor(dur * 0.16));
+              const hookOut = Math.min(dur - 5, hookIn + 65);
+
+              tracks.push({
+                id: `saavn_${item.id}`,
+                title,
+                artist,
+                artwork: art,
+                duration: dur,
+                inSec: hookIn,
+                outSec: hookOut,
+                bpm: estimateBpm(title, item.id),
+                energy: 8 + (title.length % 2),
+                audioUrl: streamUrl,
+                isPreview: false,
+                isFullStream: true,
+                source: 'FULL 320K'
+              });
+            }
+            if (tracks.length > 0) return tracks;
+          } catch (e) {}
+        }
+      }
+      return [];
+    }
+
+    async function fetchAudiusFullSongs(term, limit = 12) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4200);
+        const res = await fetch(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(term)}&limit=${limit}&app_name=APEX_DJ`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return [];
+        const json = await res.json();
+        const tracks = [];
+        for (const item of (json?.data || [])) {
+          if (!item.id || item.is_streamable === false) continue;
+          const dur = Math.max(45, Number(item.duration) || 180);
+          const title = (item.title || 'Track').toUpperCase();
+          const artist = item.user?.name || 'Artist';
+          const hookIn = Math.min(24, Math.floor(dur * 0.15));
+          const hookOut = Math.min(dur - 5, hookIn + 65);
+          tracks.push({
+            id: `audius_${item.id}`,
+            title,
+            artist,
+            artwork: item.artwork?.['480x480'] || item.artwork?.['150x150'] || '',
+            duration: dur,
+            inSec: hookIn,
+            outSec: hookOut,
+            bpm: item.bpm || estimateBpm(title, item.id),
+            energy: 8 + (title.length % 2),
+            audioUrl: `https://api.audius.co/v1/tracks/${item.id}/stream?app_name=APEX_DJ`,
+            isPreview: false,
+            isFullStream: true,
+            source: 'FULL STREAM'
+          });
+        }
+        return tracks;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function fetchItunesFallback(term, limit = 8, country = 'IN') {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&country=${country}`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return [];
+        const json = await res.json();
+        return (json?.results || []).filter(i => i.previewUrl).map(item => {
+          const title = (item.trackName || 'Unknown').toUpperCase();
+          const artist = item.artistName || 'Artist';
+          const art = (item.artworkUrl100 || '').replace('100x100', '300x300');
+          const dur = item.trackTimeMillis ? Math.round(item.trackTimeMillis / 1000) : 200;
+          return {
+            id: `itunes_${item.trackId}`,
+            title,
+            artist,
+            artwork: art,
+            duration: dur,
+            inSec: 0,
+            outSec: 29,
+            bpm: estimateBpm(title, item.trackId),
+            energy: 8 + (title.length % 2),
+            audioUrl: item.previewUrl,
+            isPreview: true,
+            isFullStream: false,
+            source: `30S CLIP · ${country}`
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function queryMusicDatabases(term, limit = 20, country = 'IN') {
+      const [saavn, audius] = await Promise.all([
+        fetchSaavnFullSongs(term, Math.max(14, limit)),
+        fetchAudiusFullSongs(term, 10)
       ]);
-
-      // Strongly prioritize full-length tracks (Saavn + Audius) before any 30s clips
-      const fullOnly = [...saavnTracks, ...audiusTracks];
-      const combined = fullOnly.length >= 6 ? [...fullOnly, ...itunesTracks.slice(0, 2)] : [...fullOnly, ...itunesTracks];
-
+      let pool = [...saavn, ...audius];
+      if (pool.length === 0) {
+        pool = await fetchItunesFallback(term, limit, country);
+      }
       const deduped = [];
       const seen = new Set();
-      for (const t of combined) {
-        const key = `${t.title.slice(0, 22)}_${t.artist.slice(0, 14)}`.toLowerCase();
+      for (const t of pool) {
+        const key = `${normalizeText(t.title)}_${normalizeText(t.artist).slice(0, 14)}`;
         if (seen.has(key)) continue;
         seen.add(key);
         deduped.push(t);
