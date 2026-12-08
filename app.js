@@ -17,9 +17,9 @@ const RETRO_LEGENDS = new Set([
 ]);
 
 const LANGUAGES = [
-  { id: 'Hindi', label: 'HINDI', country: 'IN', seedQueries: ['Bollywood dance hits', 'R.D. Burman retro hits', 'Kishore Kumar evergreen', '90s Bollywood superhits', 'Arijit Singh hits'], artists: ['R.D. Burman', 'Kishore Kumar', 'Lata Mangeshkar', 'Mohammed Rafi', 'Asha Bhosle', 'Bappi Lahiri', 'Nadeem-Shravan', 'Kumar Sanu', 'Udit Narayan', 'Alka Yagnik', 'A.R. Rahman', 'Pritam', 'Arijit Singh', 'Badshah', 'Sunidhi Chauhan', 'Shreya Ghoshal', 'Vishal-Shekhar', 'DIVINE'] },
-  { id: 'English', label: 'ENGLISH', country: 'US', seedQueries: ['Global top hits', '80s retro pop classics', '70s disco funk hits', 'Pop club anthems', 'EDM festival bangers'], artists: ['Michael Jackson', 'Queen', 'ABBA', 'Bee Gees', 'Boney M.', 'Modern Talking', 'George Michael', 'Prince', 'Madonna', 'Whitney Houston', 'The Weeknd', 'Drake', 'Dua Lipa', 'Calvin Harris', 'Fred again..', 'Daft Punk', 'Bruno Mars', 'Rihanna', 'Kendrick Lamar', 'David Guetta'] },
-  { id: 'Punjabi', label: 'PUNJABI', country: 'IN', seedQueries: ['Punjabi party anthems', 'Gurdas Maan classic Punjabi', 'Punjabi bhangra hits', 'Nusrat Fateh Ali Khan'], artists: ['Gurdas Maan', 'Nusrat Fateh Ali Khan', 'Diljit Dosanjh', 'Karan Aujla', 'Yo Yo Honey Singh', 'AP Dhillon', 'Sidhu Moose Wala', 'Shubh', 'Guru Randhawa', 'Abrar Ul Haq', 'Harrdy Sandhu', 'Imran Khan'] },
+  { id: 'Hindi', label: 'HINDI', country: 'IN', seedQueries: ['Bollywood dance hits', 'R.D. Burman retro hits', 'Kishore Kumar evergreen', '90s Bollywood superhits', 'Arijit Singh hits', 'Bollywood party songs'], artists: ['R.D. Burman', 'Kishore Kumar', 'Lata Mangeshkar', 'Mohammed Rafi', 'Asha Bhosle', 'Bappi Lahiri', 'Nadeem-Shravan', 'Kumar Sanu', 'Udit Narayan', 'Alka Yagnik', 'A.R. Rahman', 'Pritam', 'Arijit Singh', 'Badshah', 'Sunidhi Chauhan', 'Shreya Ghoshal', 'Vishal-Shekhar', 'DIVINE'] },
+  { id: 'English', label: 'ENGLISH', country: 'US', seedQueries: ['Global top hits', '80s retro pop classics', '70s disco funk hits', 'Pop club anthems', 'EDM festival bangers', 'Hip hop hits'], artists: ['Michael Jackson', 'Queen', 'ABBA', 'Bee Gees', 'Boney M.', 'Modern Talking', 'George Michael', 'Prince', 'Madonna', 'Whitney Houston', 'The Weeknd', 'Drake', 'Dua Lipa', 'Calvin Harris', 'Fred again..', 'Daft Punk', 'Bruno Mars', 'Rihanna', 'Kendrick Lamar', 'David Guetta'] },
+  { id: 'Punjabi', label: 'PUNJABI', country: 'IN', seedQueries: ['Punjabi party anthems', 'Gurdas Maan classic Punjabi', 'Punjabi bhangra hits', 'Nusrat Fateh Ali Khan', 'Diljit Dosanjh hits'], artists: ['Gurdas Maan', 'Nusrat Fateh Ali Khan', 'Diljit Dosanjh', 'Karan Aujla', 'Yo Yo Honey Singh', 'AP Dhillon', 'Sidhu Moose Wala', 'Shubh', 'Guru Randhawa', 'Abrar Ul Haq', 'Harrdy Sandhu', 'Imran Khan'] },
   { id: 'Malayalam', label: 'MALAYALAM', country: 'IN', seedQueries: ['Malayalam superhits', 'K.J. Yesudas Malayalam evergreen', 'Sushin Shyam Malayalam hits', 'Malayalam party dance songs', 'Johnson Master classics'], artists: ['K.J. Yesudas', 'K.S. Chithra', 'M.G. Sreekumar', 'Johnson Master', 'Raveendran', 'P. Jayachandran', 'Vineeth Sreenivasan', 'Sithara Krishnakumar', 'Vijay Yesudas', 'Sushin Shyam', 'Jakes Bejoy', 'Gopi Sundar', 'Hesham Abdul Wahab', 'Rex Vijayan', 'Job Kurian', 'Dabzee'] },
   { id: 'Tamil', label: 'TAMIL', country: 'IN', seedQueries: ['Ilaiyaraaja evergreen hits', 'Tamil kuthu songs', 'A.R. Rahman 90s Tamil', 'Anirudh Tamil hits'], artists: ['Ilaiyaraaja', 'S.P. Balasubrahmanyam', 'M.S. Viswanathan', 'K.J. Yesudas', 'A.R. Rahman', 'Anirudh Ravichander', 'Yuvan Shankar Raja', 'Harris Jayaraj', 'Santhosh Narayanan', 'Dhanush'] },
   { id: 'Telugu', label: 'TELUGU', country: 'IN', seedQueries: ['Ilaiyaraaja Telugu classics', 'S.P. Balasubrahmanyam Telugu', 'Telugu mass beats', 'Devi Sri Prasad Telugu'], artists: ['Ghantasala', 'S.P. Balasubrahmanyam', 'Ilaiyaraaja', 'M.M. Keeravani', 'Mani Sharma', 'Devi Sri Prasad', 'Thaman S', 'Anirudh Ravichander', 'Sid Sriram'] },
@@ -59,7 +59,7 @@ const GENRES = [
   { id: 'Acoustic Unplugged', label: 'UNPLUGGED', tag: 'Raw Vocals & Guitars' }
 ];
 
-// CURATED FULL-LENGTH STREAMABLE SEED CATALOG (VERIFIED FULL TRACKS WITH REAL YOUTUBE VIDEO IDS)
+// EXPANDED BUILT-IN FULL-LENGTH CATALOG (ZERO-DELAY INSTANT FULL SONGS ACROSS ALL LANGUAGES & ERAS)
 const VERIFIED_FULL_CATALOG = [
   { id: 'yt_fJ9rUzIMcZQ', title: 'BOHEMIAN RHAPSODY', artist: 'Queen', lang: 'English', duration: 354, ytId: 'fJ9rUzIMcZQ', bpm: 144 },
   { id: 'yt_Zi_XLOBDo_Y', title: 'BILLIE JEAN', artist: 'Michael Jackson', lang: 'English', duration: 294, ytId: 'Zi_XLOBDo_Y', bpm: 117 },
@@ -86,27 +86,64 @@ const VERIFIED_FULL_CATALOG = [
   { id: 'yt_RgKAFK5djSk', title: 'SEE YOU AGAIN', artist: 'Wiz Khalifa, Charlie Puth', lang: 'English', duration: 237, ytId: 'RgKAFK5djSk', bpm: 80 },
   { id: 'yt_lp-EO5I60KA', title: 'THINKING OUT LOUD', artist: 'Ed Sheeran', lang: 'English', duration: 296, ytId: 'lp-EO5I60KA', bpm: 79 },
   { id: 'yt_SlPhMPnQ58k', title: 'MEMORIES', artist: 'Maroon 5', lang: 'English', duration: 195, ytId: 'SlPhMPnQ58k', bpm: 91 },
-  { id: 'yt_60ItHLz5WEA2', title: 'BADTAMEEZ DIL', artist: 'Pritam, Benny Dayal', lang: 'Hindi', duration: 252, ytId: 'II2EO3Nw4m0', bpm: 132 },
-  { id: 'yt_huxhqphtDrM', title: 'KAR GAYI CHULL', artist: 'Badshah, Fazilpuria, Neha Kakkar', lang: 'Hindi', duration: 187, ytId: 'NTHz9ckYOmU', bpm: 122 },
+  { id: 'yt_II2EO3Nw4m0', title: 'BADTAMEEZ DIL', artist: 'Pritam, Benny Dayal', lang: 'Hindi', duration: 252, ytId: 'II2EO3Nw4m0', bpm: 132 },
+  { id: 'yt_NTHz9ckYOmU', title: 'KAR GAYI CHULL', artist: 'Badshah, Fazilpuria, Neha Kakkar', lang: 'Hindi', duration: 187, ytId: 'NTHz9ckYOmU', bpm: 122 },
   { id: 'yt_k4yXQkG2s1E', title: 'KALA CHASHMA', artist: 'Badshah, Amar Arshi, Neha Kakkar', lang: 'Hindi', duration: 185, ytId: 'k4yXQkG2s1E', bpm: 116 },
-  { id: 'yt_2eliQ_KR8IY', title: 'BROWN MUNDE', artist: 'AP Dhillon, Gurinder Gill', lang: 'Punjabi', duration: 267, ytId: 'VNs_cCtdbPc', bpm: 96 },
-  { id: 'yt_gvyUuxdRdR4', title: 'KESARIYA', artist: 'Pritam, Arijit Singh', lang: 'Hindi', duration: 268, ytId: 'BddP6PYo2gs', bpm: 94 },
-  { id: 'yt_tLq2atfd40s', title: 'ILLUMINATI', artist: 'Sushin Shyam, Dabzee', lang: 'Malayalam', duration: 215, ytId: 'tOM-nWPcR4U', bpm: 128 },
-  { id: 'yt_a8_1514', title: 'JIMIKKI KAMMAL', artist: 'Vineeth Sreenivasan, Shaan Rahman', lang: 'Malayalam', duration: 234, ytId: 'FXiaIH49FWU', bpm: 125 },
-  { id: 'yt_mal_03', title: 'MALARE', artist: 'Vijay Yesudas, Rajesh Murugesan', lang: 'Malayalam', duration: 314, ytId: '0G2VxhV_gXM', bpm: 88 },
-  { id: 'yt_tam_01', title: 'WHY THIS KOLAVERI DI', artist: 'Anirudh Ravichander, Dhanush', lang: 'Tamil', duration: 248, ytId: 'YR12Z8f1Dh8', bpm: 104 },
-  { id: 'yt_tam_02', title: 'VAATHI COMING', artist: 'Anirudh Ravichander', lang: 'Tamil', duration: 230, ytId: 'fRD_3vJagxk', bpm: 130 },
-  { id: 'yt_tel_01', title: 'BUTTA BOMMA', artist: 'Thaman S, Armaan Malik', lang: 'Telugu', duration: 214, ytId: '2mDCVzruYzQ', bpm: 112 },
-  { id: 'yt_tel_02', title: 'NAATU NAATU', artist: 'M.M. Keeravani, Rahul Sipligunj', lang: 'Telugu', duration: 274, ytId: 'OsU0CGZoV8E', bpm: 136 },
-  { id: 'yt_ret_01', title: 'MEHBOOBA MEHBOOBA', artist: 'R.D. Burman', lang: 'Hindi', duration: 236, ytId: '69pPYkGiEAQ', bpm: 120 },
-  { id: 'yt_ret_02', title: 'MERE SAPNON KI RANI', artist: 'Kishore Kumar, R.D. Burman', lang: 'Hindi', duration: 300, ytId: '9PdSmDRGIuM', bpm: 112 },
-  { id: 'yt_ret_03', title: 'JIMMY JIMMY AAJA', artist: 'Bappi Lahiri, Parvati Khan', lang: 'Hindi', duration: 185, ytId: 'Z-48u_uWMHY', bpm: 126 },
-  { id: 'yt_pun_02', title: 'EXCUSES', artist: 'AP Dhillon, Intense', lang: 'Punjabi', duration: 176, ytId: 'vX2cDW8LUWk', bpm: 95 },
-  { id: 'yt_pun_03', title: '295', artist: 'Sidhu Moose Wala', lang: 'Punjabi', duration: 272, ytId: 'n_FCrCQ6-bA', bpm: 90 },
-  { id: 'yt_pun_04', title: 'LOVER', artist: 'Diljit Dosanjh', lang: 'Punjabi', duration: 190, ytId: 'mH_LFkWxpI0', bpm: 105 }
+  { id: 'yt_VNs_cCtdbPc', title: 'BROWN MUNDE', artist: 'AP Dhillon, Gurinder Gill', lang: 'Punjabi', duration: 267, ytId: 'VNs_cCtdbPc', bpm: 96 },
+  { id: 'yt_BddP6PYo2gs', title: 'KESARIYA', artist: 'Pritam, Arijit Singh', lang: 'Hindi', duration: 268, ytId: 'BddP6PYo2gs', bpm: 94 },
+  { id: 'yt_tOM-nWPcR4U', title: 'ILLUMINATI', artist: 'Sushin Shyam, Dabzee', lang: 'Malayalam', duration: 215, ytId: 'tOM-nWPcR4U', bpm: 128 },
+  { id: 'yt_FXiaIH49FWU', title: 'JIMIKKI KAMMAL', artist: 'Vineeth Sreenivasan, Shaan Rahman', lang: 'Malayalam', duration: 234, ytId: 'FXiaIH49FWU', bpm: 125 },
+  { id: 'yt_0G2VxhV_gXM', title: 'MALARE', artist: 'Vijay Yesudas, Rajesh Murugesan', lang: 'Malayalam', duration: 314, ytId: '0G2VxhV_gXM', bpm: 88 },
+  { id: 'yt_YR12Z8f1Dh8', title: 'WHY THIS KOLAVERI DI', artist: 'Anirudh Ravichander, Dhanush', lang: 'Tamil', duration: 248, ytId: 'YR12Z8f1Dh8', bpm: 104 },
+  { id: 'yt_fRD_3vJagxk', title: 'VAATHI COMING', artist: 'Anirudh Ravichander', lang: 'Tamil', duration: 230, ytId: 'fRD_3vJagxk', bpm: 130 },
+  { id: 'yt_2mDCVzruYzQ', title: 'BUTTA BOMMA', artist: 'Thaman S, Armaan Malik', lang: 'Telugu', duration: 214, ytId: '2mDCVzruYzQ', bpm: 112 },
+  { id: 'yt_OsU0CGZoV8E', title: 'NAATU NAATU', artist: 'M.M. Keeravani, Rahul Sipligunj', lang: 'Telugu', duration: 274, ytId: 'OsU0CGZoV8E', bpm: 136 },
+  { id: 'yt_69pPYkGiEAQ', title: 'MEHBOOBA MEHBOOBA', artist: 'R.D. Burman', lang: 'Hindi', duration: 236, ytId: '69pPYkGiEAQ', bpm: 120 },
+  { id: 'yt_9PdSmDRGIuM', title: 'MERE SAPNON KI RANI', artist: 'Kishore Kumar, R.D. Burman', lang: 'Hindi', duration: 300, ytId: '9PdSmDRGIuM', bpm: 112 },
+  { id: 'yt_Z-48u_uWMHY', title: 'JIMMY JIMMY AAJA', artist: 'Bappi Lahiri, Parvati Khan', lang: 'Hindi', duration: 185, ytId: 'Z-48u_uWMHY', bpm: 126 },
+  { id: 'yt_vX2cDW8LUWk', title: 'EXCUSES', artist: 'AP Dhillon, Intense', lang: 'Punjabi', duration: 176, ytId: 'vX2cDW8LUWk', bpm: 95 },
+  { id: 'yt_n_FCrCQ6-bA', title: '295', artist: 'Sidhu Moose Wala', lang: 'Punjabi', duration: 272, ytId: 'n_FCrCQ6-bA', bpm: 90 },
+  { id: 'yt_mH_LFkWxpI0', title: 'LOVER', artist: 'Diljit Dosanjh', lang: 'Punjabi', duration: 190, ytId: 'mH_LFkWxpI0', bpm: 105 },
+  { id: 'yt_sK7riqg2mr4', title: 'AGAR TUM SAATH HO', artist: 'A.R. Rahman, Alka Yagnik, Arijit Singh', lang: 'Hindi', duration: 341, ytId: 'sK7riqg2mr4', bpm: 84 },
+  { id: 'yt_BBAyRBTfsOU', title: 'VAASTE', artist: 'Dhvani Bhanushali, Tanishk Bagchi', lang: 'Hindi', duration: 266, ytId: 'BBAyRBTfsOU', bpm: 95 },
+  { id: 'yt_JFcgOboQZ08', title: 'DILBAR', artist: 'Neha Kakkar, Dhvani Bhanushali, Tanishk Bagchi', lang: 'Hindi', duration: 199, ytId: 'JFcgOboQZ08', bpm: 106 },
+  { id: 'yt_yIIGQB6EMAM', title: 'BOM DIGGY DIGGY', artist: 'Zack Knight, Jasmin Walia', lang: 'Hindi', duration: 202, ytId: 'yIIGQB6EMAM', bpm: 105 },
+  { id: 'yt_wF_B_aagLfI', title: 'TERI MITTI', artist: 'B Praak, Arko', lang: 'Hindi', duration: 287, ytId: 'wF_B_aagLfI', bpm: 82 },
+  { id: 'yt_k3g_WjLCsXM', title: 'SAJNAVE', artist: 'Vishal Mishra', lang: 'Hindi', duration: 210, ytId: 'k3g_WjLCsXM', bpm: 92 },
+  { id: 'yt_6FURuLYrR_Q', title: 'AE DIL HAI MUSHKIL', artist: 'Pritam, Arijit Singh', lang: 'Hindi', duration: 269, ytId: '6FURuLYrR_Q', bpm: 98 },
+  { id: 'yt_09839DpTctU', title: 'HOTEL CALIFORNIA', artist: 'Eagles', lang: 'English', duration: 390, ytId: '09839DpTctU', bpm: 75 },
+  { id: 'yt_btPJPFnesV4', title: 'EYE OF THE TIGER', artist: 'Survivor', lang: 'English', duration: 245, ytId: 'btPJPFnesV4', bpm: 109 },
+  { id: 'yt_FTQbiNvZqaY', title: 'AFRICA', artist: 'Toto', lang: 'English', duration: 295, ytId: 'FTQbiNvZqaY', bpm: 93 },
+  { id: 'yt_djV11Xbc914', title: 'TAKE ON ME', artist: 'a-ha', lang: 'English', duration: 226, ytId: 'djV11Xbc914', bpm: 169 },
+  { id: 'yt_oRdxUFDoQe0', title: 'BEAT IT', artist: 'Michael Jackson', lang: 'English', duration: 258, ytId: 'oRdxUFDoQe0', bpm: 139 },
+  { id: 'yt_sOnqjkJTMaA', title: 'THRILLER', artist: 'Michael Jackson', lang: 'English', duration: 357, ytId: 'sOnqjkJTMaA', bpm: 118 },
+  { id: 'yt_dQw4w9WgXcQ', title: 'NEVER GONNA GIVE YOU UP', artist: 'Rick Astley', lang: 'English', duration: 213, ytId: 'dQw4w9WgXcQ', bpm: 113 },
+  { id: 'yt_9bZkp7q19f0', title: 'GANGNAM STYLE', artist: 'PSY', lang: 'Korean', duration: 252, ytId: '9bZkp7q19f0', bpm: 132 },
+  { id: 'yt_IHNzOHi8sJs', title: 'DDU-DU DDU-DU', artist: 'BLACKPINK', lang: 'Korean', duration: 215, ytId: 'IHNzOHi8sJs', bpm: 140 },
+  { id: 'yt_ArmDp-zijuc', title: 'SUPER SHY', artist: 'NewJeans', lang: 'Korean', duration: 155, ytId: 'ArmDp-zijuc', bpm: 150 },
+  { id: 'yt_zrFI2gJSuwA', title: 'IDOL', artist: 'YOASOBI', lang: 'Japanese', duration: 225, ytId: 'zrFI2gJSuwA', bpm: 166 },
+  { id: 'yt_9Gj47G2e1Jc', title: 'PLASTIC LOVE', artist: 'Mariya Takeuchi', lang: 'Japanese', duration: 477, ytId: '9Gj47G2e1Jc', bpm: 102 },
+  { id: 'yt_qU9mHegkTc4', title: '505', artist: 'Arctic Monkeys', lang: 'English', duration: 253, ytId: 'qU9mHegkTc4', bpm: 140 },
+  { id: 'yt_gNi_6U5Pm_o', title: 'GOOD 4 U', artist: 'Olivia Rodrigo', lang: 'English', duration: 178, ytId: 'gNi_6U5Pm_o', bpm: 166 },
+  { id: 'yt_aJOTlE1K90k', title: 'GIRLS LIKE YOU', artist: 'Maroon 5, Cardi B', lang: 'English', duration: 270, ytId: 'aJOTlE1K90k', bpm: 125 },
+  { id: 'yt_7wtfhZwyrcc', title: 'BELIEVER', artist: 'Imagine Dragons', lang: 'English', duration: 216, ytId: '7wtfhZwyrcc', bpm: 125 },
+  { id: 'yt_ktvTqknDobU', title: 'RADIOACTIVE', artist: 'Imagine Dragons', lang: 'English', duration: 261, ytId: 'ktvTqknDobU', bpm: 136 },
+  { id: 'yt_uelHwf8o7_U', title: 'LOVE THE WAY YOU LIE', artist: 'Eminem, Rihanna', lang: 'English', duration: 266, ytId: 'uelHwf8o7_U', bpm: 87 },
+  { id: 'yt__Yhyp-_hX2s', title: 'LOSE YOURSELF', artist: 'Eminem', lang: 'English', duration: 326, ytId: '_Yhyp-_hX2s', bpm: 171 },
+  { id: 'yt_YqeW9_5kURI', title: 'LEAN ON', artist: 'Major Lazer, DJ Snake', lang: 'English', duration: 178, ytId: 'YqeW9_5kURI', bpm: 98 },
+  { id: 'yt_pXRviuL6vMY', title: 'STRESSED OUT', artist: 'Twenty One Pilots', lang: 'English', duration: 225, ytId: 'pXRviuL6vMY', bpm: 85 },
+  { id: 'yt_hLQl3WQQoQ0', title: 'SOMEONE LIKE YOU', artist: 'Adele', lang: 'English', duration: 285, ytId: 'hLQl3WQQoQ0', bpm: 68 },
+  { id: 'yt_rYEDA3JcQqw', title: 'ROLLING IN THE DEEP', artist: 'Adele', lang: 'English', duration: 233, ytId: 'rYEDA3JcQqw', bpm: 105 },
+  { id: 'yt_0KSOMA3QBU0', title: 'DARK HORSE', artist: 'Katy Perry', lang: 'English', duration: 225, ytId: '0KSOMA3QBU0', bpm: 132 },
+  { id: 'yt_bo_efYhYU2A', title: 'SHALLOW', artist: 'Lady Gaga, Bradley Cooper', lang: 'English', duration: 217, ytId: 'bo_efYhYU2A', bpm: 96 },
+  { id: 'yt_qrO4YZeyl0I', title: 'BAD ROMANCE', artist: 'Lady Gaga', lang: 'English', duration: 307, ytId: 'qrO4YZeyl0I', bpm: 119 },
+  { id: 'yt_2zNSgSzhBfM', title: 'CANT HOLD US', artist: 'Macklemore & Ryan Lewis', lang: 'English', duration: 423, ytId: '2zNSgSzhBfM', bpm: 146 },
+  { id: 'yt_SlPhMPnQ58k2', title: 'CALM DOWN', artist: 'Rema, Selena Gomez', lang: 'Afrobeats', duration: 239, ytId: 'WcIcVapfqXw', bpm: 107 },
+  { id: 'yt_afr_02', title: 'LAST LAST', artist: 'Burna Boy', lang: 'Afrobeats', duration: 172, ytId: '421w1j87fEM', bpm: 108 },
+  { id: 'yt_afr_03', title: 'WATER', artist: 'Tyla', lang: 'Afrobeats', duration: 200, ytId: 'XoiOOiuH8iI', bpm: 117 }
 ];
 
-const MEMORY_KEY = 'apex_agent_hooks_v14';
+const MEMORY_KEY = 'apex_agent_hooks_v15';
 const STEP_IDS = ['screen-welcome', 'screen-vibe', 'screen-artists', 'screen-setlist', 'screen-player'];
 const TRANS_MODES = ['ZOOOP SWEEP', 'VINYL BRAKE', 'ECHO RISER', 'BASS DROP'];
 
@@ -150,8 +187,7 @@ const state = {
 const audioEl = document.getElementById('audio-deck-a');
 let ytPlayer = null;
 let ytReady = false;
-let activeEngine = 'html5'; // 'yt' | 'html5'
-let ytPollTimer = null;
+let activeEngine = 'html5';
 
 window.onYouTubeIframeAPIReady = function() {
   ytPlayer = new YT.Player('yt-player-frame', {
@@ -208,7 +244,6 @@ window.onYouTubeIframeAPIReady = function() {
   });
 };
 
-// Poll YouTube currentTime cleanly every 250ms
 setInterval(() => {
   if (activeEngine !== 'yt' || !ytReady || !state.isPlaying) return;
   try {
@@ -367,19 +402,25 @@ function renderThemePalettes() {
 }
 
 // =========================================================================
-// UNIVERSAL FULL-LENGTH CATALOG RESOLVER (AUDIUS + PIPED + VERIFIED YT)
+// KEYLESS BUILT-IN FULL-SONG DATABASES (AUDIUS V1 + SAAVN MIRRORS + CATALOG)
 // =========================================================================
-const PIPED_HOSTS = [
-  'https://pipedapi.kavin.rocks',
-  'https://pipedapi.tokhmi.xyz',
-  'https://api.piped.yt'
+const SAAVN_MIRRORS = [
+  'https://saavn.sumit.co/api/search/songs',
+  'https://jiosaavn-api-privatecvc2.vercel.app/search/songs',
+  'https://saavn.dev/api/search/songs'
 ];
 
-async function fetchAudiusFullTracks(term, limit = 16) {
+function decodeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
+}
+
+async function fetchAudiusFullTracks(term, limit = 25, offset = 0) {
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4500);
-    const res = await fetch(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(term)}&limit=${limit}&app_name=APEX_DJ`, { signal: ctrl.signal });
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const url = `https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(term)}&limit=${limit}&offset=${offset}&app_name=APEX_DJ`;
+    const res = await fetch(url, { signal: ctrl.signal });
     clearTimeout(timer);
     if (!res.ok) return [];
     const json = await res.json();
@@ -409,56 +450,100 @@ async function fetchAudiusFullTracks(term, limit = 16) {
   }
 }
 
-async function fetchPipedYouTubeFullTracks(term, limit = 15) {
-  for (const host of PIPED_HOSTS) {
+async function fetchAudiusTrendingTracks(genre = '', limit = 30, offset = 0) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const gParam = genre ? `&genre=${encodeURIComponent(genre)}` : '';
+    const url = `https://api.audius.co/v1/tracks/trending?limit=${limit}&offset=${offset}${gParam}&app_name=APEX_DJ`;
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    const json = await res.json();
+    return (json?.data || []).filter(item => item.id && item.is_streamable !== false && (item.duration || 0) >= 60).map(item => {
+      const dur = Math.round(item.duration);
+      const title = (item.title || 'Track').toUpperCase();
+      const artist = item.user?.name || 'Artist';
+      const hookIn = Math.min(24, Math.floor(dur * 0.15));
+      const hookOut = Math.min(dur - 5, hookIn + 65);
+      return {
+        id: `audius_${item.id}`,
+        title,
+        artist,
+        artwork: item.artwork?.['480x480'] || item.artwork?.['150x150'] || '',
+        duration: dur,
+        inSec: hookIn,
+        outSec: hookOut,
+        bpm: item.bpm || estimateBpm(title, item.id),
+        energy: 8 + (title.length % 2),
+        audioUrl: `https://api.audius.co/v1/tracks/${item.id}/stream?app_name=APEX_DJ`,
+        isFullStream: true,
+        source: 'FULL STREAM'
+      };
+    });
+  } catch (e) {
+    return [];
+  }
+}
+
+async function fetchSaavnFullTracks(term, limit = 20, page = 0) {
+  for (const base of SAAVN_MIRRORS) {
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 4200);
-      const res = await fetch(`${host}/search?q=${encodeURIComponent(term + ' official audio')}&filter=music_songs`, { signal: ctrl.signal });
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      const res = await fetch(`${base}?query=${encodeURIComponent(term)}&page=${page}&limit=${limit}`, { signal: ctrl.signal });
       clearTimeout(timer);
       if (!res.ok) continue;
       const json = await res.json();
-      const items = (json?.items || []).filter(it => it.url && it.duration >= 60 && it.duration <= 720).slice(0, limit);
-      if (!items.length) continue;
-      return items.map(it => {
-        const videoId = it.url.split('v=')[1]?.split('&')[0];
-        const dur = Math.round(it.duration);
-        const title = (it.title || 'Track').toUpperCase();
-        const artist = (it.uploaderName || 'Artist').replace(' - Topic', '');
-        const hookIn = Math.min(24, Math.floor(dur * 0.15));
+      const results = json?.data?.results || json?.results || [];
+      const out = [];
+      for (const item of results) {
+        const dl = item.downloadUrl || [];
+        if (!Array.isArray(dl) || !dl.length) continue;
+        const best = dl[dl.length - 1];
+        const streamUrl = best?.url || best?.link;
+        if (!streamUrl) continue;
+        const imgs = item.image || [];
+        const art = Array.isArray(imgs) && imgs.length
+          ? (imgs[imgs.length - 1]?.url || imgs[imgs.length - 1]?.link || '')
+          : '';
+        const title = decodeHtml(item.name || item.title || 'Unknown').toUpperCase();
+        const artistRaw = item.artists?.primary?.map(a => a.name).join(', ') || item.primaryArtists || 'Artist';
+        const artist = decodeHtml(artistRaw);
+        const dur = Math.max(45, Number(item.duration) || 210);
+        const hookIn = Math.min(28, Math.floor(dur * 0.16));
         const hookOut = Math.min(dur - 5, hookIn + 65);
-        return {
-          id: `yt_${videoId}`,
-          ytId: videoId,
+        out.push({
+          id: `saavn_${item.id}`,
           title,
           artist,
-          artwork: it.thumbnail || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          artwork: art,
           duration: dur,
           inSec: hookIn,
           outSec: hookOut,
-          bpm: estimateBpm(title, videoId),
+          bpm: estimateBpm(title, item.id),
           energy: 8 + (title.length % 2),
+          audioUrl: streamUrl,
           isFullStream: true,
-          source: 'FULL TRACK'
-        };
-      }).filter(t => t.ytId);
+          source: 'FULL 320K'
+        });
+      }
+      if (out.length > 0) return out;
     } catch (e) {}
   }
   return [];
 }
 
-function getMatchingVerifiedTracks() {
+function getMatchingVerifiedTracks(includeAllFallback = false) {
   const langs = state.selectedLangs;
   const artists = Array.from(state.selectedArtists).map(a => a.toLowerCase());
-  return VERIFIED_FULL_CATALOG.filter(item => {
-    if (artists.length > 0) {
-      return artists.some(a => item.artist.toLowerCase().includes(a));
-    }
-    if (langs.size > 0) {
-      return langs.has(item.lang);
-    }
+  const filtered = VERIFIED_FULL_CATALOG.filter(item => {
+    if (artists.length > 0) return artists.some(a => item.artist.toLowerCase().includes(a));
+    if (langs.size > 0) return langs.has(item.lang);
     return true;
-  }).map(item => {
+  });
+  const list = (filtered.length > 0 || !includeAllFallback) ? filtered : VERIFIED_FULL_CATALOG;
+  return list.map(item => {
     const hookIn = Math.min(24, Math.floor(item.duration * 0.15));
     const hookOut = Math.min(item.duration - 5, hookIn + 65);
     return {
@@ -473,12 +558,13 @@ function getMatchingVerifiedTracks() {
   });
 }
 
-async function queryMusicDatabases(term, limit = 20) {
-  const [piped, audius] = await Promise.all([
-    fetchPipedYouTubeFullTracks(term, limit),
-    fetchAudiusFullTracks(term, Math.max(10, limit))
+async function queryMusicDatabases(term, limit = 25, pageOffset = 0) {
+  const settled = await Promise.allSettled([
+    fetchSaavnFullTracks(term, limit, pageOffset),
+    fetchAudiusFullTracks(term, limit, pageOffset * limit)
   ]);
-  const combined = [...piped, ...audius];
+  const combined = [];
+  settled.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) combined.push(...r.value); });
   const deduped = [];
   const seen = new Set();
   for (const t of combined) {
@@ -495,14 +581,21 @@ async function fetchMoreTracksFromDatabase(reset = false, batchLimit = 40, silen
   if (state.isFetchingDb) return;
   state.isFetchingDb = true;
 
+  const loadMoreBtn = document.getElementById('btn-load-more-db');
+  const feedPill = document.getElementById('live-feed-status');
+  if (loadMoreBtn && !silentBackground) {
+    loadMoreBtn.disabled = true;
+    loadMoreBtn.textContent = 'LOADING 40 MORE FULL SONGS...';
+  }
+  if (feedPill) feedPill.textContent = '● FETCHING FULL-LENGTH TRACKS FROM OPEN CATALOGS...';
+
   if (reset) {
     state.tracks = [];
     state.seenKeys.clear();
     state.queryCursor = 0;
     state.currentIdx = 0;
 
-    // Seed immediately with verified full-length songs matching selected languages/artists so there is ZERO wait or 30s fallback
-    const instantVerified = getMatchingVerifiedTracks();
+    const instantVerified = getMatchingVerifiedTracks(false);
     instantVerified.forEach(t => {
       const key = `${t.title.slice(0, 22)}_${t.artist.slice(0, 14)}`.toLowerCase();
       if (!state.seenKeys.has(key)) {
@@ -515,39 +608,74 @@ async function fetchMoreTracksFromDatabase(reset = false, batchLimit = 40, silen
     if (state.currentStep === 3) renderSetlist();
   }
 
-  const loadMoreBtn = document.getElementById('btn-load-more-db');
-  if (loadMoreBtn && !silentBackground) loadMoreBtn.textContent = 'STREAMING FULL SONGS...';
-
+  const cursor = state.queryCursor++;
   const queries = [];
   const artists = [...Array.from(state.selectedArtists), ...state.customArtists];
   const langs = Array.from(state.selectedLangs);
   const genres = Array.from(state.selectedGenres);
 
-  artists.forEach(a => queries.push(`${a} full song`));
-  langs.forEach(l => {
-    const g = genres[state.queryCursor % Math.max(1, genres.length)] || 'hits';
-    queries.push(`${l} ${g}`);
+  // Rotate through artists, languages, and genres on every click so each click fetches fresh songs
+  if (artists.length > 0) {
+    for (let i = 0; i < Math.min(4, artists.length); i++) {
+      const a = artists[(cursor + i) % artists.length];
+      queries.push(`${a} hits`);
+    }
+  }
+  const activeLangs = langs.length ? langs : ['Hindi', 'English', 'Punjabi'];
+  activeLangs.forEach((l, idx) => {
+    const langObj = LANGUAGES.find(x => x.id === l);
+    const seedList = langObj?.seedQueries || [`${l} top hits`];
+    const seed = seedList[(cursor + idx) % seedList.length];
+    const g = genres.length ? genres[(cursor + idx) % genres.length] : '';
+    queries.push(g ? `${l} ${g}` : seed);
+    queries.push(seed);
   });
-  if (!queries.length) queries.push('Global top hits');
-  state.queryCursor++;
 
-  const batches = await Promise.all(queries.slice(0, 5).map(q => queryMusicDatabases(q, 12)));
-  for (const batch of batches) {
-    for (const track of batch) {
+  const uniqueQueries = Array.from(new Set(queries)).slice(0, 5);
+  const pageNum = Math.floor(cursor / 2);
+  const audiusOffset = cursor * 25;
+
+  const settled = await Promise.allSettled([
+    ...uniqueQueries.map(q => queryMusicDatabases(q, 20, pageNum)),
+    fetchAudiusTrendingTracks('', 35, audiusOffset)
+  ]);
+
+  let newlyAdded = 0;
+  for (const res of settled) {
+    if (res.status !== 'fulfilled' || !Array.isArray(res.value)) continue;
+    for (const track of res.value) {
       const key = `${track.title.slice(0, 22)}_${track.artist.slice(0, 14)}`.toLowerCase();
       if (state.seenKeys.has(key)) continue;
       state.seenKeys.add(key);
       const saved = state.savedHooks[track.id];
       if (saved) { track.inSec = saved.inSec; track.outSec = saved.outSec; }
       state.tracks.push(track);
-      if (state.tracks.length >= batchLimit && reset) break;
+      newlyAdded++;
+      if (newlyAdded >= batchLimit) break;
+    }
+    if (newlyAdded >= batchLimit) break;
+  }
+
+  // If external network queries yielded fewer than 15 new items, backfill from full verified catalog
+  if (newlyAdded < 15) {
+    for (const track of getMatchingVerifiedTracks(true)) {
+      const key = `${track.title.slice(0, 22)}_${track.artist.slice(0, 14)}`.toLowerCase();
+      if (state.seenKeys.has(key)) continue;
+      state.seenKeys.add(key);
+      state.tracks.push(track);
+      newlyAdded++;
+      if (newlyAdded >= batchLimit) break;
     }
   }
 
   state.isFetchingDb = false;
-  if (loadMoreBtn) loadMoreBtn.textContent = '+ LOAD 40 MORE FULL SONGS';
-  const feedPill = document.getElementById('live-feed-status');
-  if (feedPill) feedPill.textContent = `● ${state.tracks.length} FULL-LENGTH TRACKS READY`;
+  if (loadMoreBtn) {
+    loadMoreBtn.disabled = false;
+    loadMoreBtn.textContent = '+ LOAD 40 MORE FULL SONGS';
+  }
+  if (feedPill) {
+    feedPill.textContent = `● ${state.tracks.length} FULL-LENGTH TRACKS LOADED (+${newlyAdded} NEW)`;
+  }
 
   if (state.currentStep === 3) renderSetlist();
   if (state.currentStep === 4) renderPlayer();
@@ -556,7 +684,7 @@ async function fetchMoreTracksFromDatabase(reset = false, batchLimit = 40, silen
 async function addCustomSongByQuery(rawQuery) {
   const q = rawQuery.trim();
   if (!q) return;
-  const found = await queryMusicDatabases(q, 10);
+  const found = await queryMusicDatabases(q, 15, 0);
   if (found.length > 0) {
     found.reverse().forEach(t => {
       const key = `${t.title.slice(0, 22)}_${t.artist.slice(0, 14)}`.toLowerCase();
@@ -603,7 +731,7 @@ function loadTrack(idx, autoPlay = false, startFromZero = false) {
   if (!startFromZero) state.playFull = false;
 
   if (state.tracks.length - state.currentIdx <= 5) {
-    fetchMoreTracksFromDatabase(false, 30, true);
+    fetchMoreTracksFromDatabase(false, 35, true);
   }
 
   const t = state.tracks[state.currentIdx];
@@ -882,7 +1010,7 @@ function drawVjFrame(subEnergy, kickDelta) {
 
 function buildCratePayload() {
   return {
-    v: 14,
+    v: 15,
     theme: state.theme,
     langs: Array.from(state.selectedLangs),
     genres: Array.from(state.selectedGenres),
@@ -1172,7 +1300,6 @@ function visualizerLoop() {
   requestAnimationFrame(visualizerLoop);
 }
 
-// DRAGGABLE IN / OUT MARKERS & WAVEFORM SEEK
 const waveZone = document.getElementById('waveform-zone');
 function getSecFromClientX(clientX) {
   const rect = waveZone.getBoundingClientRect();
@@ -1215,7 +1342,6 @@ waveZone.addEventListener('click', e => {
   renderPlayer();
 });
 
-// EVENT BINDINGS
 document.getElementById('screen-welcome').onclick = () => goStep(1);
 document.getElementById('link-song-lists').onclick = e => { e.stopPropagation(); fetchMoreTracksFromDatabase(true, 40); goStep(3); };
 document.getElementById('btn-select-all-langs').onclick = () => { LANGUAGES.forEach(l => state.selectedLangs.add(l.id)); renderStep1(); };
@@ -1332,7 +1458,7 @@ document.getElementById('crowd-search-input').oninput = e => {
   const box = document.getElementById('crowd-search-results');
   if (q.length < 2) { box.innerHTML = ''; return; }
   crowdSearchTimer = setTimeout(async () => {
-    const hits = await queryMusicDatabases(q, 8);
+    const hits = await queryMusicDatabases(q, 10, 0);
     box.innerHTML = '';
     hits.forEach(t => {
       const item = document.createElement('div');
@@ -1396,7 +1522,7 @@ async function renderCueModal(filter = '') {
   const q = filter.trim();
   if (q.length >= 2) {
     list.innerHTML = `<div style="color:var(--accent);font-family:var(--font-cond);padding:10px;">SEARCHING FULL SONGS FOR "${q.toUpperCase()}"...</div>`;
-    const dbMatches = await queryMusicDatabases(q, 14);
+    const dbMatches = await queryMusicDatabases(q, 16, 0);
     list.innerHTML = '';
     dbMatches.forEach(t => {
       const item = document.createElement('div');
